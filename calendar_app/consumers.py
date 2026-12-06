@@ -27,7 +27,7 @@ class CalendarConsumer(AsyncWebsocketConsumer):
 
         await self.accept()
 
-    async def disconnect(self, close_code):
+    async def disconnect(self, code):
         """
         Called when a WebSocket connection is closed.
         """
@@ -37,7 +37,7 @@ class CalendarConsumer(AsyncWebsocketConsumer):
             self.channel_name
         )
 
-    async def receive(self, text_data):
+    async def receive(self, text_data=None, bytes_data=None):
         """
         Called when a message is received from the WebSocket.
         We don't expect to receive messages from clients in this implementation,

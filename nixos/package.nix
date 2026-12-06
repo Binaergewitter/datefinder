@@ -50,10 +50,17 @@ in pythonPackages.buildPythonApplication {
     ty
   ] ++ pythonTestDeps;
 
+  postPatch = lib.optionalString (lib.versionAtLeast ty.version "0.0.100") ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'unresolved-attribute = "ignore"' 'missing-attribute = "ignore"' \
+      --replace-fail 'invalid-method-override = "ignore"' 'incompatible-method-override = "ignore"'
+  '';
+
   checkPhase = ''
     runHook preCheck
     ruff check .
     ty check --python ${pythonWithDeps}/bin/python --extra-search-path . .
+    ${pythonWithDeps}/bin/python -m unittest calendar_app.tests_consumers
     runHook postCheck
   '';
 
